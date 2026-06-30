@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { getSupabaseClient } from "../lib/supabaseClient";
 
 const BUCKET_NAME = "justificaciones-documentos";
 const TABLE_NAME = "justificaciones";
@@ -25,6 +25,7 @@ export function createJustificacion(data) {
 }
 
 export async function guardarJustificacionEnSupabase(formData) {
+  const supabase = getSupabaseClient();
   const documentoPath = buildDocumentoPath(formData.dni, formData.documento);
 
   const { error: uploadError } = await supabase.storage
@@ -70,6 +71,7 @@ export async function guardarJustificacionEnSupabase(formData) {
 
 // Placeholders por si quieres extender consultas despues.
 export async function listarJustificacionesDeSupabase() {
+  const supabase = getSupabaseClient();
   const { data, error } = await supabase
     .from(TABLE_NAME)
     .select("*")
